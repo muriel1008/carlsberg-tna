@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TNA Scorecard — AI for L&D Excellence | Carlsberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carlsberg-green: #00843D;
+    --carlsberg-green-dark: #006B31;
+    --carlsberg-green-light: #E8F5EE;
+    --carlsberg-green-muted: #B8DFC8;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F4F4F5;
+    --gray-200: #E4E4E7;
+    --gray-300: #D4D4D8;
+    --gray-400: #A1A1AA;
+    --gray-500: #71717A;
+    --gray-600: #52525B;
+    --gray-700: #3F3F46;
+    --gray-800: #27272A;
+    --gray-900: #18181B;
+    --band-foundation: #DC2626;
+    --band-core: #F59E0B;
+    --band-working: #3B82F6;
+    --band-advanced: #00843D;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--carlsberg-green);
+    color: var(--white);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60%;
+    left: -5%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .brand-mark {
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .header h1 {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .header .subtitle {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+  .header .scope-note {
+    margin-top: 1rem;
+    padding: 0.6rem 0.8rem;
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ─── MAIN ─── */
+  .main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--gray-200);
+  }
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--carlsberg-green);
+    margin-bottom: 1rem;
+  }
+
+  /* ─── INFO FORM ─── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .info-grid .full { grid-column: 1 / -1; }
+  .field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-500);
+    margin-bottom: 0.25rem;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--carlsberg-green);
+    background: var(--white);
+  }
+
+  /* ─── TOOL ACCESS ─── */
+  .tool-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .tool-row:last-child { border-bottom: none; }
+  .tool-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .tool-options {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .tool-options label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--gray-200);
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--gray-500);
+    user-select: none;
+  }
+  .tool-options input { display: none; }
+  .tool-options input:checked + span {
+    background: var(--carlsberg-green-light);
+    border-color: var(--carlsberg-green);
+    color: var(--carlsberg-green);
+  }
+
+  /* ─── RATING SCALE ─── */
+  .scale-guide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+  .scale-item {
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    background: var(--gray-50);
+    text-align: center;
+  }
+  .scale-num {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--carlsberg-green);
+  }
+  .scale-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0.15rem;
+  }
+
+  /* ─── COMPETENCY CARDS ─── */
+  .comp-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--gray-200);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .comp-card.answered { border-color: var(--carlsberg-green-muted); }
+  .comp-card.answered .comp-num { background: var(--carlsberg-green); color: var(--white); }
+
+  .comp-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .comp-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--gray-600);
+    transition: all 0.3s;
+    margin-top: 2px;
+  }
+  .comp-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    line-height: 1.4;
+  }
+  .comp-question {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    font-weight: 500;
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+
+  .comp-options {
+    padding: 0 1.25rem 1rem 1.25rem;
+  }
+  .option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .option-row:hover { background: var(--gray-50); }
+
+  .option-row input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--gray-300);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .option-row input[type="radio"]:checked {
+    border-color: var(--carlsberg-green);
+    background: var(--carlsberg-green);
+  }
+  .option-row input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--white);
+  }
+  .option-label {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .option-score {
+    font-weight: 700;
+    color: var(--gray-700);
+  }
+  .option-text {
+    color: var(--gray-600);
+    font-weight: 400;
+  }
+
+  .comp-notes {
+    padding: 0 1.25rem 1rem 1.25rem;
+  }
+  .comp-notes textarea {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.78rem;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    resize: vertical;
+    min-height: 36px;
+    transition: border-color 0.2s;
+  }
+  .comp-notes textarea:focus {
+    outline: none;
+    border-color: var(--carlsberg-green);
+    background: var(--white);
+  }
+  .comp-notes label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-400);
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  /* ─── SCORE PANEL ─── */
+  .score-panel {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--gray-200);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    position: sticky;
+    bottom: 1rem;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+    transition: border-color 0.3s;
+  }
+  .score-panel.complete { border-color: var(--carlsberg-green); }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gray-300);
+    transition: color 0.3s;
+    line-height: 1;
+  }
+  .score-big.active { color: var(--carlsberg-green); }
+  .score-max {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-400);
+  }
+
+  .score-bar {
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: 4px;
+    margin: 1rem 0 0.75rem 0;
+    overflow: hidden;
+    display: flex;
+  }
+  .score-bar-fill {
+    height: 100%;
+    background: var(--carlsberg-green);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .score-band {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    display: inline-block;
+    transition: all 0.3s;
+    background: var(--gray-100);
+    color: var(--gray-400);
+  }
+  .score-band.foundation { background: #FEE2E2; color: var(--band-foundation); }
+  .score-band.core { background: #FEF3C7; color: #B45309; }
+  .score-band.working { background: #DBEAFE; color: var(--band-working); }
+  .score-band.advanced { background: var(--carlsberg-green-light); color: var(--carlsberg-green); }
+
+  .score-progress-text {
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── INTERPRETATION ─── */
+  .interp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .interp-item {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius);
+    border-left: 3px solid;
+  }
+  .interp-item.foundation { background: #FEF2F2; border-color: var(--band-foundation); }
+  .interp-item.core { background: #FFFBEB; border-color: var(--band-core); }
+  .interp-item.working { background: #EFF6FF; border-color: var(--band-working); }
+  .interp-item.advanced { background: var(--carlsberg-green-light); border-color: var(--carlsberg-green); }
+  .interp-range {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--gray-800);
+  }
+  .interp-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    margin-top: 0.1rem;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 0.65rem;
+    color: var(--gray-400);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 520px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .interp-grid { grid-template-columns: 1fr; }
+    .scale-guide { grid-template-columns: repeat(2, 1fr); }
+    .tool-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .score-panel { position: static; box-shadow: none; }
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: white; }
+    .header { padding: 1rem; }
+    .main { padding: 0.5rem; }
+    .section, .comp-card { break-inside: avoid; box-shadow: none; }
+    .score-panel { position: static; box-shadow: none; border: 2px solid var(--gray-300); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="brand-bar">
+      <div class="brand-mark">Carlsberg &times; AI for L&D Excellence</div>
+    </div>
+    <h1>Bảng đánh giá năng lực AI<br>trong thiết kế đào tạo</h1>
+    <div class="subtitle">Training Needs Analysis &mdash; Ưu tiên Microsoft 365 Copilot</div>
+    <div class="scope-note">
+      Phạm vi: Đánh giá năng lực sử dụng AI trong thiết kế và phát triển đào tạo, không đánh giá kỹ năng giảng dạy. Thời gian: ~15 phút.
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INFO -->
+  <div class="section">
+    <div class="section-title">Thông tin người đánh giá</div>
+    <div class="info-grid">
+      <div class="field"><label>Họ và tên</label><input type="text" placeholder="Nguyễn Văn A"></div>
+      <div class="field"><label>Vai trò</label><input type="text" placeholder="Trainer / L&D"></div>
+      <div class="field"><label>Bộ phận</label><input type="text" placeholder="HR / Operations"></div>
+      <div class="field"><label>Loại đánh giá</label>
+        <select>
+          <option value="">Chọn...</option>
+          <option value="self">Tự đánh giá</option>
+          <option value="assessor">Đánh giá bởi người khác</option>
+          <option value="both">Cả hai</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL ACCESS -->
+  <div class="section">
+    <div class="section-title">Quyền truy cập công cụ (không chấm điểm)</div>
+    <div class="tool-row">
+      <span class="tool-name">Copilot trong M365</span>
+      <div class="tool-options">
+        <label><input type="radio" name="tool-copilot" value="yes"><span>Có</span></label>
+        <label><input type="radio" name="tool-copilot" value="no"><span>Không</span></label>
+        <label><input type="radio" name="tool-copilot" value="unsure"><span>Không chắc</span></label>
+      </div>
+    </div>
+    <div class="tool-row">
+      <span class="tool-name">PowerPoint Designer</span>
+      <div class="tool-options">
+        <label><input type="radio" name="tool-designer" value="yes"><span>Có</span></label>
+        <label><input type="radio" name="tool-designer" value="no"><span>Không</span></label>
+        <label><input type="radio" name="tool-designer" value="unsure"><span>Không chắc</span></label>
+      </div>
+    </div>
+    <div class="tool-row">
+      <span class="tool-name">Công cụ AI khác</span>
+      <div class="tool-options" style="flex:1; max-width: 200px;">
+        <input type="text" placeholder="ChatGPT, Gemini..." style="width:100%; padding:0.25rem 0.5rem; border:1.5px solid var(--gray-200); border-radius:var(--radius); font-family:inherit; font-size:0.75rem;">
+      </div>
+    </div>
+  </div>
+
+  <!-- RATING SCALE -->
+  <div class="section">
+    <div class="section-title">Thang đánh giá</div>
+    <div class="scale-guide">
+      <div class="scale-item"><div class="scale-num">0</div><div class="scale-label">Chưa có</div></div>
+      <div class="scale-item"><div class="scale-num">1</div><div class="scale-label">Cơ bản</div></div>
+      <div class="scale-item"><div class="scale-num">2</div><div class="scale-label">Đang làm được</div></div>
+      <div class="scale-item"><div class="scale-num">3</div><div class="scale-label">Nâng cao</div></div>
+      <div class="scale-item"><div class="scale-num">N/A</div><div class="scale-label">Không áp dụng</div></div>
+    </div>
+  </div>
+
+  <!-- COMPETENCY CARDS -->
+  <div id="competencies"></div>
+
+  <!-- INTERPRETATION -->
+  <div class="section">
+    <div class="section-title">Hướng dẫn diễn giải</div>
+    <div class="interp-grid">
+      <div class="interp-item foundation"><div class="interp-range">0 &ndash; 8</div><div class="interp-label">Cần xây nền tảng</div></div>
+      <div class="interp-item core"><div class="interp-range">9 &ndash; 14</div><div class="interp-label">Có kỹ năng lõi, cần luyện tập</div></div>
+      <div class="interp-item working"><div class="interp-range">15 &ndash; 20</div><div class="interp-label">Mức làm được, sẵn sàng tối ưu</div></div>
+      <div class="interp-item advanced"><div class="interp-range">21 &ndash; 24</div><div class="interp-label">Nâng cao, có thể hướng dẫn người khác</div></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCORE -->
+  <div class="score-panel" id="scorePanel">
+    <div class="score-row">
+      <div class="score-big" id="scoreValue">—</div>
+      <div class="score-max">/ 24</div>
+    </div>
+    <div class="score-bar"><div class="score-bar-fill" id="scoreBar"></div></div>
+    <div class="score-band" id="scoreBand">Chưa hoàn tất</div>
+    <div class="score-progress-text" id="scoreProgress">Đã trả lời 0 / 8 năng lực</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Carlsberg &times; AI for L&D Excellence &mdash; Training Needs Analysis 2026
+</div>
+
+<script>
+const DATA = [
+  {
+    id: 1,
+    title: 'Chọn đúng bài toán AI trong phát triển đào tạo',
+    question: 'Bạn có chọn đúng các tác vụ đào tạo để AI hỗ trợ không?',
+    anchors: [
+      'Tôi chưa rõ AI tạo giá trị ở đâu.',
+      'Tôi dùng AI chủ yếu cho soạn thảo đơn giản khi được gợi ý.',
+      'Tôi chọn tác vụ có đầu vào/đầu ra rõ và tránh dùng ở chỗ rủi ro.',
+      'Tôi ưu tiên tác vụ tác động lớn và xác định tiêu chí thành công.'
+    ]
+  },
+  {
+    id: 2,
+    title: 'Chất lượng prompt và hướng dẫn',
+    question: 'Bạn có viết prompt tạo ra kết quả sử dụng được một cách ổn định không?',
+    anchors: [
+      'Prompt của tôi mơ hồ, kết quả cần sửa nhiều.',
+      'Prompt có bối cảnh cơ bản nhưng kết quả chưa ổn định.',
+      'Prompt có cấu trúc và tôi lặp lại để cải thiện.',
+      'Tôi duy trì các mẫu prompt tái sử dụng phù hợp từng tác vụ.'
+    ]
+  },
+  {
+    id: 3,
+    title: 'Thực thi quy trình ưu tiên M365',
+    question: 'Bạn có dùng Copilot trong M365 để đi từ đầu vào đến slide với ít sửa lại không?',
+    anchors: [
+      'Tôi không dùng Copilot trong M365 cho tài sản đào tạo.',
+      'Tôi dùng Copilot ở một ứng dụng và phải chuyển thủ công nhiều.',
+      'Tôi dùng luồng nhiều ứng dụng với ít chỉnh sửa.',
+      'Tôi chạy được quy trình lặp lại từ đầu đến cuối.'
+    ]
+  },
+  {
+    id: 4,
+    title: 'Điều khiển AI từ dàn ý sang slide',
+    question: 'Bạn có hướng dẫn AI chuyển dàn ý thành mạch slide và ghi chú rõ ràng không?',
+    anchors: [
+      'Đầu ra AI rời rạc hoặc lệch chủ đề.',
+      'Dàn ý còn thô và mạch slide yếu.',
+      'Tôi dùng dàn ý có cấu trúc để dẫn mạch slide.',
+      'Mạch câu chuyện và ghi chú thuyết trình nhất quán, mạnh.'
+    ]
+  },
+  {
+    id: 5,
+    title: 'Chất lượng hình ảnh và tuân thủ thương hiệu',
+    question: 'Bạn có dùng công cụ AI để tạo slide đúng chuẩn thương hiệu không?',
+    anchors: [
+      'Mẫu hoặc chuẩn thương hiệu áp dụng không nhất quán.',
+      'Có dùng mẫu nhưng cần chỉnh sửa nhiều.',
+      'Mẫu được áp dụng với sửa nhỏ.',
+      'Slide nhất quán đúng chuẩn và chỉnh chu.'
+    ]
+  },
+  {
+    id: 6,
+    title: 'Độ chính xác và QA của đầu ra AI',
+    question: 'Bạn có kiểm tra và cải thiện nội dung AI trước khi dùng không?',
+    anchors: [
+      'Tôi hiếm khi kiểm tra sự thật hoặc thuật ngữ.',
+      'Tôi chỉ sửa lỗi rõ ràng.',
+      'Tôi dùng checklist QA cơ bản thường xuyên.',
+      'QA được ghi nhận và theo dõi cải tiến.'
+    ]
+  },
+  {
+    id: 7,
+    title: 'Bảo mật dữ liệu, IP, và tuân thủ',
+    question: 'Bạn có dùng AI an toàn và tuân thủ quy định dữ liệu/IP không?',
+    anchors: [
+      'Tôi chưa rõ thế nào là dữ liệu an toàn.',
+      'Tôi tránh dữ liệu nhạy cảm hiển nhiên.',
+      'Tôi tuân thủ chính sách với nội dung nội bộ và khách hàng.',
+      'Tôi chủ động nhận diện và giảm thiểu rủi ro.'
+    ]
+  },
+  {
+    id: 8,
+    title: 'Tái sử dụng prompt và template',
+    question: 'Bạn có tái sử dụng prompt và template để làm nhanh hơn không?',
+    anchors: [
+      'Tôi luôn bắt đầu lại từ đầu.',
+      'Tôi tái dùng prompt hoặc slide rời rạc.',
+      'Tôi duy trì thư viện prompt hoặc slide nhỏ.',
+      'Tôi dùng template có cấu trúc và phiên bản nhất quán.'
+    ]
+  }
+];
+
+const LEVELS = ['Chưa có', 'Cơ bản', 'Đang làm được', 'Nâng cao'];
+
+function renderCards() {
+  const container = document.getElementById('competencies');
+  container.innerHTML = DATA.map(comp => `
+    <div class="comp-card" id="card-${comp.id}" data-comp="${comp.id}">
+      <div class="comp-header">
+        <div class="comp-num">${comp.id}</div>
+        <div>
+          <div class="comp-title">${comp.title}</div>
+          <div class="comp-question">${comp.question}</div>
+        </div>
+      </div>
+      <div class="comp-options">
+        ${comp.anchors.map((anchor, i) => `
+          <label class="option-row">
+            <input type="radio" name="comp-${comp.id}" value="${i}" onchange="updateScore()">
+            <span class="option-label">
+              <span class="option-score">${i} &mdash; ${LEVELS[i]}:</span>
+              <span class="option-text">${anchor}</span>
+            </span>
+          </label>
+        `).join('')}
+        <label class="option-row">
+          <input type="radio" name="comp-${comp.id}" value="na" onchange="updateScore()">
+          <span class="option-label">
+            <span class="option-score">N/A &mdash;</span>
+            <span class="option-text">Không áp dụng cho vai trò</span>
+          </span>
+        </label>
+      </div>
+      <div class="comp-notes">
+        <label>Ghi chú (tùy chọn)</label>
+        <textarea rows="1" placeholder="Khoảng trống, điểm cải thiện..."></textarea>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateScore() {
+  let total = 0;
+  let answered = 0;
+  let scoredCount = 0;
+
+  DATA.forEach(comp => {
+    const selected = document.querySelector(`input[name="comp-${comp.id}"]:checked`);
+    const card = document.getElementById(`card-${comp.id}`);
+    if (selected) {
+      answered++;
+      card.classList.add('answered');
+      if (selected.value !== 'na') {
+        total += parseInt(selected.value);
+        scoredCount++;
+      }
+    } else {
+      card.classList.remove('answered');
+    }
+  });
+
+  const maxPossible = scoredCount * 3;
+  const scoreEl = document.getElementById('scoreValue');
+  const barEl = document.getElementById('scoreBar');
+  const bandEl = document.getElementById('scoreBand');
+  const panelEl = document.getElementById('scorePanel');
+  const progressEl = document.getElementById('scoreProgress');
+
+  progressEl.textContent = `Đã trả lời ${answered} / 8 năng lực`;
+
+  if (answered === 0) {
+    scoreEl.textContent = '—';
+    scoreEl.classList.remove('active');
+    barEl.style.width = '0%';
+    bandEl.className = 'score-band';
+    bandEl.textContent = 'Chưa hoàn tất';
+    panelEl.classList.remove('complete');
+    return;
+  }
+
+  scoreEl.textContent = total;
+  scoreEl.classList.add('active');
+  barEl.style.width = maxPossible > 0 ? (total / 24 * 100) + '%' : '0%';
+
+  if (answered === 8) {
+    panelEl.classList.add('complete');
+  }
+
+  if (total <= 8) {
+    bandEl.className = 'score-band foundation';
+    bandEl.textContent = 'Cần xây nền tảng';
+  } else if (total <= 14) {
+    bandEl.className = 'score-band core';
+    bandEl.textContent = 'Có kỹ năng lõi';
+  } else if (total <= 20) {
+    bandEl.className = 'score-band working';
+    bandEl.textContent = 'Mức làm được';
+  } else {
+    bandEl.className = 'score-band advanced';
+    bandEl.textContent = 'Nâng cao';
+  }
+}
+
+// Tool access pill styling
+document.addEventListener('change', e => {
+  if (e.target.closest('.tool-options')) {
+    const container = e.target.closest('.tool-options');
+    container.querySelectorAll('label').forEach(l => {
+      l.style.background = '';
+      l.style.borderColor = '';
+      l.style.color = '';
+    });
+    const parent = e.target.parentElement;
+    if (parent.tagName === 'LABEL') {
+      parent.style.background = 'var(--carlsberg-green-light)';
+      parent.style.borderColor = 'var(--carlsberg-green)';
+      parent.style.color = 'var(--carlsberg-green)';
+    }
+  }
+});
+
+renderCards();
+</script>
+</body>
+</html>
